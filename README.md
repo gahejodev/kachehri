@@ -2,30 +2,36 @@
 
 **Developer:** Gahejo Dev (Zeeroz)
 
-Native Android app built with Kotlin, Jetpack Compose, Room and optional Firebase integrations. Includes a Sindhi-language UI, chats, status, call-screen mockups and local account functionality.
+Native Android prototype built with Kotlin, Jetpack Compose, Room and optional Firebase integrations. It includes a Sindhi-language interface, local demo chats, status screens and call-screen mockups.
 
-## Important security and readiness notice
+## Security status — not production-ready
 
-**Prototype only. Do not use for private or sensitive communications.** The current `E2EEEngine` derives encryption keys deterministically from a chat identifier. Anyone who knows or guesses that identifier can reproduce the key. It is **not genuine end-to-end encryption**, **not Signal/Double Ratchet**, and its safety-number/QR-like visuals are not identity verification. Encryption/decryption now fail closed instead of returning plaintext on errors, but this does **not** fix the insecure key derivation.
+**Do not use Kachehri for private or sensitive communications.** The current `E2EEEngine` derives its AES key deterministically from the chat identifier. Anyone who knows that identifier can reproduce the key. AES-GCM is a sound primitive when used correctly, but this implementation is not a secure messaging protocol.
 
-Local sign-up uses on-device SharedPreferences and is **not** cloud identity authentication. Accounts are local to each installation; Firebase Auth and Firestore need configuration, authorization rules and end-to-end integration tests before multi-user use. Google Sign-In also needs a valid OAuth client ID. No test account is pre-created.
+The QR-like graphic, demo safety number, contact verification flag, call-security indicators and encryption inspector are not proof of identity or encryption. The inspector now describes the actual prototype limitations instead of claiming Double Ratchet or zero server knowledge. The demo identity screen no longer reports a successful QR match or allows a fake verification action.
 
-## Before any production release
+Firestore rules intentionally deny all access. Do not loosen them until authenticated participant identities, membership authorization and emulator attack tests exist. Local sign-up is SharedPreferences-only and does not create a cloud identity. Firebase Auth, OAuth configuration and two-device integration are not complete.
 
-- Replace demo cryptography with a reviewed, authenticated E2EE protocol and secure key storage, device identity verification, and key rotation.
-- Replace local-only authentication with Firebase Auth (or another verified identity provider), enforce strict Firestore rules for chat membership, and test with two real devices.
-- Review disappearing messages, media and call features for actual behavior; UI alone does not imply encrypted calling.
-- Add Firebase configuration privately, build with Android Studio, run tests and verify release signing and Google Play compliance.
-- Audit application privacy, retention, permissions, logs and backups. Android backup is disabled for now.
+See [SECURITY_ARCHITECTURE_DECISION.md](SECURITY_ARCHITECTURE_DECISION.md) for the required protocol, identity, key-storage, server authorization, testing and release sequence.
+
+## Before production
+
+- Adopt a maintained, independently reviewed E2EE protocol implementation; do not write custom key exchange or ratchet code.
+- Implement per-device identity keys, Android Keystore protection, authenticated session setup, key changes and recovery.
+- Integrate Firebase Authentication and strict Firestore chat-membership rules; test unauthorized cross-user access.
+- Replace demo identity/safety screens with real protocol-bound verification or remove them.
+- Implement real calling and media encryption, or remove security claims from call screens.
+- Verify disappearing messages, media, local storage, retention, backups, privacy disclosures and account deletion.
+- Complete automated tests, two-device physical QA, signed release build and Play testing.
 
 ## Project details
 
-- Android package/application ID: `com.aistudio.kachehri.secmsg` (**legacy identifier**, preserved to avoid breaking installed-app identity; rename only with an intentional migration/new app ID).
-- Kotlin sources currently use `com.example` package. This is a separate refactor from changing the app's visible name.
+- Android application ID: `com.aistudio.kachehri.secmsg` (legacy ID; do not change without a planned migration).
+- Kotlin source package currently uses `com.example`.
 - Visible app name: **Kachehri**.
 
 ## Build
 
-Open this repository in Android Studio and sync Gradle. Configure Firebase separately if cloud features are needed. No verified successful release build or physical-device test is claimed here.
+Open the repository in Android Studio and sync Gradle. No successful release build or physical-device QA is claimed.
 
 © Gahejo Dev / Zeeroz.
