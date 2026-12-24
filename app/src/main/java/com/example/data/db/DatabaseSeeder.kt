@@ -21,7 +21,7 @@ object DatabaseSeeder {
             avatarColor = 0xFF00796B,
             statusText = "جيئي سنڌ، جيئي سنڌي ٻولي 🌸",
             safetyNumber = E2EEEngine.generateSafetyNumber("c_zaid"),
-            isVerified = true,
+            isVerified = false,
             isOnline = true,
             lastSeen = "آن لائن",
             disappearingTimerSeconds = 0
@@ -47,7 +47,7 @@ object DatabaseSeeder {
             avatarColor = 0xFF1E88E5,
             statusText = "محبت سندو نينهن نئون، راز سدا محفوظ 📜",
             safetyNumber = E2EEEngine.generateSafetyNumber("c_tariq"),
-            isVerified = true,
+            isVerified = false,
             isOnline = true,
             lastSeen = "آن لائن",
             disappearingTimerSeconds = 0
@@ -73,7 +73,7 @@ object DatabaseSeeder {
             avatarColor = 0xFFE65100,
             statusText = "سنڌي ٻولي ۽ ثقافتي رابطا",
             safetyNumber = E2EEEngine.generateSafetyNumber("c_security_group"),
-            isVerified = true,
+            isVerified = false,
             isOnline = true,
             lastSeen = "18 رڪن",
             disappearingTimerSeconds = 0
@@ -127,7 +127,7 @@ object DatabaseSeeder {
             contactId = "c_security_group",
             unreadCount = 0,
             isPinned = false,
-            lastMessageText = "ڪچهريءَ ۾ انڪرپشن جا سڀ رازداراڻا ڪوڊ تصديق ٿيل آهن.",
+            lastMessageText = "هي ڊيمو گروپ آهي؛ سڪيورٽي تصديق ٿيل ناهي.",
             lastMessageTimestamp = System.currentTimeMillis() - 1000 * 60 * 600
         )
 
@@ -139,13 +139,13 @@ object DatabaseSeeder {
 
         // Messages for Sarang Sindhi
         val now = System.currentTimeMillis()
-        val enc1 = E2EEEngine.encrypt("اسلام عليڪم سائين! ڪچهري ايپ ۾ ڀلي ڪري آيا. هتي هر پيغام مڪمل رازداراڻو ۽ پڄاڻيءَ تائين محفوظ آهي.", "chat_zaid")
+        val enc1 = E2EEEngine.encrypt("اسلام عليڪم سائين! ڪچهري ايپ جي ڊيمو ۾ ڀلي ڪري آيا!", "chat_zaid")
         dao.insertMessage(
             MessageEntity(
                 id = UUID.randomUUID().toString(),
                 chatId = "chat_zaid",
                 senderId = "c_zaid",
-                text = "اسلام عليڪم سائين! ڪچهري ايپ ۾ ڀلي ڪري آيا. هتي هر پيغام مڪمل رازداراڻو ۽ پڄاڻيءَ تائين محفوظ آهي.",
+                text = "اسلام عليڪم سائين! ڪچهري ايپ جي ڊيمو ۾ ڀلي ڪري آيا!",
                 cipherTextHex = enc1.cipherTextHex,
                 ivHex = enc1.ivHex,
                 timestamp = now - 1000 * 60 * 15,
@@ -169,13 +169,13 @@ object DatabaseSeeder {
             )
         )
 
-        val enc3 = E2EEEngine.encrypt("هيڏانهن ڏسو، هي هڪ ڀيرو ڏسڻ واري تصوير آهي. هڪ دفعو کولڻ ۽ ڏسڻ کان پوءِ سدائين لاءِ مٽجي ويندي!", "chat_zaid")
+        val enc3 = E2EEEngine.encrypt("هي ڊيمو تصوير ڏسو.", "chat_zaid")
         dao.insertMessage(
             MessageEntity(
                 id = UUID.randomUUID().toString(),
                 chatId = "chat_zaid",
                 senderId = "c_zaid",
-                text = "هيڏانهن ڏسو، هي هڪ ڀيرو ڏسڻ واري تصوير آهي. هڪ دفعو کولڻ ۽ ڏسڻ کان پوءِ سدائين لاءِ مٽجي ويندي!",
+                text = "هي ڊيمو تصوير ڏسو.",
                 cipherTextHex = enc3.cipherTextHex,
                 ivHex = enc3.ivHex,
                 timestamp = now - 1000 * 60 * 5,
@@ -222,13 +222,13 @@ object DatabaseSeeder {
             )
         )
 
-        val encFatima2 = E2EEEngine.encrypt("واهه بهترين! مون به پنهنجي موبائيل مان حفاظتي ڪوڊ تصديق ڪري ورتو آهي. هاڻي اسان جي ڪچهري مڪمل محفوظ آهي.", "chat_fatima")
+        val encFatima2 = E2EEEngine.encrypt("واهه بهترين! هي صرف ڊيمو ڪچهري آهي.", "chat_fatima")
         dao.insertMessage(
             MessageEntity(
                 id = UUID.randomUUID().toString(),
                 chatId = "chat_fatima",
                 senderId = "c_fatima",
-                text = "واهه بهترين! مون به پنهنجي موبائيل مان حفاظتي ڪوڊ تصديق ڪري ورتو آهي. هاڻي اسان جي ڪچهري مڪمل محفوظ آهي.",
+                text = "واهه بهترين! هي صرف ڊيمو ڪچهري آهي.",
                 cipherTextHex = encFatima2.cipherTextHex,
                 ivHex = encFatima2.ivHex,
                 timestamp = now - 1000 * 60 * 45,
@@ -317,7 +317,7 @@ object DatabaseSeeder {
                 isOutgoing = false,
                 isMissed = false,
                 durationSeconds = 480,
-                e2eeVerified = true
+                e2eeVerified = false
             )
         )
 
@@ -332,7 +332,7 @@ object DatabaseSeeder {
                 isOutgoing = true,
                 isMissed = false,
                 durationSeconds = 194,
-                e2eeVerified = true
+                e2eeVerified = false
             )
         )
 
@@ -347,7 +347,7 @@ object DatabaseSeeder {
                 isOutgoing = false,
                 isMissed = true,
                 durationSeconds = 0,
-                e2eeVerified = true
+                e2eeVerified = false
             )
         )
     }
