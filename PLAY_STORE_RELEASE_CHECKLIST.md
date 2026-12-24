@@ -1,18 +1,21 @@
 # Kachehri Play Store release gates
 
-Status: **NOT READY TO PUBLISH**. This document is a release blocker checklist, not a completion claim.
+Status: **NOT READY TO PUBLISH**. This is a release blocker checklist, not a completion claim.
 
 - [ ] Firebase project created and Android app registered; package ID agreed and configured.
-- [ ] Firebase email/Google sign-in tested on two devices; OAuth SHA fingerprints and Google services configured.
-- [ ] Firebase security rules redesigned around verified participant UIDs and tested in emulator with cross-user attack cases. The supplied firestore.rules DENIES ALL by default.
-- [ ] Chat IDs and message sender IDs derived from authenticated identities, not local random contacts or hard-coded 'me'.
-- [ ] E2EE implemented using audited protocol with per-device identity keys, authenticated key exchange, forward secrecy, verification and recovery. Current deterministic keys are insecure.
-- [ ] Real-time messaging delivery/read receipts, offline retry, account isolation and message expiry verified end to end.
-- [ ] Call screens replaced with real calling implementation or removed from production UI.
+- [ ] Firebase Auth sign-in tested on two devices; OAuth SHA fingerprints and Google services configured.
+- [ ] Firestore rules require authentication and validate participant membership for every read/write. Current rules intentionally DENY ALL.
+- [ ] Chat IDs, sender IDs and participant membership derive from authenticated UIDs, not local contacts or hard-coded values.
+- [ ] Reviewed E2EE protocol library selected, pinned and independently reviewed; no custom protocol implementation.
+- [ ] Per-device identity keys, Android Keystore storage, authenticated session setup, key rotation, forward secrecy, replay/out-of-order handling and recovery tested.
+- [ ] Safety numbers and QR verification are bound to real protocol identity keys; demo graphics and flags removed.
+- [ ] Two-user/two-device integration tests cover key changes, invalid signatures, replay, offline retry and unauthorized Firestore access.
+- [ ] Real-time delivery/read receipts, account isolation and expiry semantics verified end to end.
+- [ ] Calls use a real calling stack with reviewed media-keying/encryption, or security claims and mock call UI removed.
 - [ ] Account deletion UX and backend data deletion/retention process completed; public deletion request URL prepared.
 - [ ] Public privacy policy URL and accurate Play Data safety answers published.
 - [ ] App identity, icon, copyright, screenshots, content rating and store listing checked.
-- [ ] Signed AAB built, installed and tested on physical devices; Android lint, unit tests, instrumentation tests pass.
+- [ ] Signed AAB built, installed and tested on physical devices; Android lint, unit and instrumentation tests pass.
 - [ ] Internal/closed Play testing completed and production rollout reviewed.
 
 Never commit release signing keys, credentials or service-account private keys.
